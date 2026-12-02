@@ -3,9 +3,18 @@ const mongoose = require('mongoose');
 
 
 
-mongoose.connect(process.env.MONGODB_URI)
+const mongoUri = process.env.MONGODB_URI;
+if (!mongoUri) {
+  console.error('MONGODB_URI is not set');
+  process.exit(1);
+}
+
+mongoose.connect(mongoUri)
   .then(() => console.log('Successfully connected to mongodb'))
-  .catch(e => console.error(e));
+  .catch((err) => {
+    const name = err && err.name ? err.name : 'Error';
+    console.error(`Failed to connect to mongodb (${name})`);
+  });
 
   ///
 //   const express = require('express');
